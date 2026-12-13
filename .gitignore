@@ -1,0 +1,5 @@
+*.csv
+!results/**/*.csv
+*.safetensors
+.env
+.ipynb_checkpoints/

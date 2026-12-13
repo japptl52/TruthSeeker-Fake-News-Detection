@@ -1,0 +1,49 @@
+{
+  "project": "TruthSeeker2023 generative LLM fake-news associated-statement classification",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "method": "4-bit NF4 QLoRA supervised instruction fine-tuning",
+  "run_mode": "demo",
+  "seed": 42,
+  "source_csv": "Features_For_Traditional_ML_Techniques_1.csv",
+  "source_rows": 134198,
+  "train_count": 500,
+  "validation_count": 80,
+  "test_count": 120,
+  "train_grouping": "GroupShuffleSplit by normalized statement; exact tweet cross-partition duplicates removed",
+  "label_mapping": {
+    "0": "Fake",
+    "1": "Real"
+  },
+  "training": {
+    "epochs": 2,
+    "batch_size": 2,
+    "gradient_accumulation": 8,
+    "learning_rate": 0.0001,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "max_tweet_tokens": 112,
+    "max_sequence_length": 384,
+    "gradient_checkpointing": false
+  },
+  "test_before": {
+    "version": "base_pretrained",
+    "n_test": 120,
+    "accuracy": 0.4666666666666667,
+    "macro_f1": 0.4311111111111111,
+    "fake_f1": 0.28888888888888886,
+    "real_f1": 0.5733333333333334,
+    "valid_json_rate": 1.0
+  },
+  "test_after": {
+    "version": "fine_tuned",
+    "n_test": 120,
+    "accuracy": 0.5833333333333334,
+    "macro_f1": 0.5832175604334537,
+    "fake_f1": 0.576271186440678,
+    "real_f1": 0.5901639344262295,
+    "valid_json_rate": 1.0
+  },
+  "caveat": "Statement labels are associated with tweets; not independently fact-checked tweet truth. Not directly comparable to earlier tweet-level 99.09% or different published splits.",
+  "ollama_note": "This adapter file alone is not directly a standalone Ollama model; merging/conversion may be required.",
+  "academic_integrity": "Keep the actual prompts and AI assistant responses used to prepare this code for professor transparency."
+}
